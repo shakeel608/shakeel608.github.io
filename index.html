@@ -421,7 +421,7 @@ body { background: transparent; }
 #bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 header { background-color: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(28,61,90,.08); box-shadow: 0 4px 24px rgba(28,45,90,.06); }
 .container { max-width: 1680px; }
-.hero { background: rgba(255,255,255,.34); border-bottom: 1px solid rgba(255,255,255,.8); box-shadow: 0 20px 50px rgba(43,47,119,.07); }
+.hero { background: rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.8); box-shadow: 0 20px 50px rgba(43,47,119,.07); }
 .hero h1 { letter-spacing: -.02em; }
 .hero > div:first-child { background: linear-gradient(135deg,var(--primary-crimson),var(--dark-blue)) !important; box-shadow: 0 16px 40px rgba(28,61,90,.22); }
 section:not(.hero) { padding: .7rem 0; scroll-margin-top: 5rem; }
@@ -569,7 +569,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
     initiative—developing self-supervised and multimodal audio representations, cross-lingual adaptation, and clinically interpretable screening pipelines—and co-teach the Machine Learning course with Dr. Vladimir Despotovic.
     Previously, through 2026, I served as a Data Science Innovation Fellow at
     <a href="https://www.novartis.com" target="_blank" rel="noopener noreferrer">Novartis AG</a>
-    in Switzerland, where I advanced AI-driven target identification in oncology: building foundation-model workflows for <em>in-silico</em> perturbation of scRNA-seq data, applying large language models to synthesize and reason over proteomics evidence, and engineering multi-agent research workflows to prioritize and validate therapeutic targets.
+    in Switzerland, focusing on adapting LLMs and foundation models for oncology, specifically targeting proteomics and in-silico perturbations.
   </p>
 <br>
   <p>
@@ -600,6 +600,10 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
 
   <p>
     I am passionate about building impactful AI systems—spanning healthcare problems that drive scientific discovery and improve human health.
+  </p>
+<br>
+  <p>
+    Interested in collaboration? <a href="mailto:shakeelahmad.sheikh@lih.lu">Drop me an email</a>.
   </p>
 
 </div>
@@ -1322,8 +1326,8 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
     const INK = 'rgba(28,61,90,', RED = 'rgba(220,20,60,';
 
     function label(text, x, y, size, alpha, bold) {
-        g.fillStyle = INK + alpha + ')';
-        g.font = `${bold ? 600 : 400} ${size}px 'Segoe UI', sans-serif`;
+        g.fillStyle = INK + Math.min(1, alpha + 0.2) + ')';
+        g.font = `${bold ? 700 : 600} ${size + 1}px 'Segoe UI', sans-serif`;
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(text, x, y);
     }
@@ -1363,7 +1367,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
             const len = Math.hypot(bx - ax, by - ay);
             const cx = (ax + bx) / 2 - (by - ay) / len * bend, cy = (ay + by) / 2 + (bx - ax) / len * bend;
             const at = v => [(1 - v) ** 2 * ax + 2 * (1 - v) * v * cx + v * v * bx, (1 - v) ** 2 * ay + 2 * (1 - v) * v * cy + v * v * by];
-            g.strokeStyle = `rgba(${colour},0.4)`; g.lineWidth = 1.4;
+            g.strokeStyle = `rgba(${colour},0.7)`; g.lineWidth = 2;
             g.setLineDash(from === 'human' && to === 'therapy' ? [4, 4] : []);   // revision request
             g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy, bx, by); g.stroke();
             g.setLineDash([]);
@@ -1398,12 +1402,12 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         g.stroke();
 
         label('Virtual Speech Therapist', 0, 138, 13, 0.85, true);
-        g.font = "600 12px 'Segoe UI', sans-serif";
+        g.font = "600 14px 'Segoe UI', sans-serif";
         const colour = g.createLinearGradient(-48, 0, 48, 0);
         colour.addColorStop(0, '#DC143C'); colour.addColorStop(1, '#1c3d5a');
         g.fillStyle = colour;
-        g.fillText('Nature Portfolio', 0, 156);
-        label('clinician in the loop', 0, 173, 11, 0.65);
+        // label('clinician in the loop', 0, 173, 11, 0.65);
+        g.fillText('Accepted in Nature Portfolio (In Press)', 0, 156);
     }
 
     // Parkinson's disease: nodes are speech segments; pathological cues spread hop by hop from affected ones
@@ -1420,7 +1424,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
 
         PD.edges.forEach(([a, b]) => {
             const [ax, ay] = at[a], [bx, by] = at[b];
-            g.strokeStyle = INK + '0.28)'; g.lineWidth = 1.3;
+            g.strokeStyle = INK + '0.55)'; g.lineWidth = 1.9;
             g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
             const u = clock - PD.hop[a];
             if (PD.hop[b] === PD.hop[a] + 1 && u > 0 && u < 1)
@@ -1445,8 +1449,8 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
             g.stroke();
         });
 
-        label('Parkinson\u2019s disease', 0, 116, 13, 0.85, true);
-        label('pathological speech cues passing across a graph', 0, 134, 11, 0.65);
+        label('GNNs for Parkinson\u2019s disease', 0, 116, 13, 0.85, true);
+        // label('pathological speech cues passing across a graph', 0, 134, 11, 0.65);
     }
 
     // The two research figures sit either side of the introduction; narrow screens have no room for them
@@ -1474,7 +1478,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         loops(t);
         network(dt);
         graphs(t);
-        g.globalAlpha = 0.75;        // only the two figures beside the photo stand out a little
+        g.globalAlpha = 1;           // only the two figures beside the photo stand out a little
         research(t);
     }
 

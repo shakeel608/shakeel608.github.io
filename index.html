@@ -435,6 +435,11 @@ section:not(.hero) > .container { background: rgba(255,255,255,.96); border: 1px
 .btn { letter-spacing: .02em; box-shadow: 0 6px 18px rgba(28,61,90,.18); }
 footer { background-color: rgba(255,255,255,.96); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Faint therapist flow behind the introduction */
+.hero { position: relative; isolation: isolate; }
+.hero-flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .045; pointer-events: none; }
+@media (max-width: 800px) { .hero-flow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-flow .dot { display: none; } }
 @media print { #bg { display: none; } }
 </style>
 </head>
@@ -482,6 +487,7 @@ footer { background-color: rgba(255,255,255,.96); }
     </section> -->
 
     <section class="hero">
+        <svg class="hero-flow" viewBox="30 30 2520 750" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="42" y="42" width="331" height="672" rx="28" fill="#2f6fe0" fill-opacity=".12" stroke="#2f6fe0" stroke-width="4"/><text x="207.5" y="98" font-size="30" font-weight="700" fill="#2f6fe0" text-anchor="middle">1 · Clinical session</text><rect x="475" y="42" width="388" height="672" rx="28" fill="#7c4ddc" fill-opacity=".12" stroke="#7c4ddc" stroke-width="4"/><text x="669" y="98" font-size="30" font-weight="700" fill="#7c4ddc" text-anchor="middle">2 · Speech analysis</text><rect x="965" y="42" width="638" height="672" rx="28" fill="#0b7a65" fill-opacity=".12" stroke="#0b7a65" stroke-width="4"/><text x="1284" y="98" font-size="30" font-weight="700" fill="#0b7a65" text-anchor="middle">3 · Agentic therapy planning</text><rect x="1704" y="42" width="497" height="672" rx="28" fill="#9a5b00" fill-opacity=".12" stroke="#9a5b00" stroke-width="4"/><text x="1952.5" y="98" font-size="30" font-weight="700" fill="#9a5b00" text-anchor="middle">4 · Human approval</text><rect x="2303" y="42" width="230" height="672" rx="28" fill="#1f7a45" fill-opacity=".12" stroke="#1f7a45" stroke-width="4"/><text x="2418" y="98" font-size="30" font-weight="700" fill="#1f7a45" text-anchor="middle">5 · Delivery</text><path d="M133,365V490" fill="none" stroke="#2f6fe0" stroke-width="7"/><path d="M133,490l-12,-20h24z" fill="#2f6fe0"/><path d="M282,365V490" fill="none" stroke="#2f6fe0" stroke-width="7"/><path d="M282,490l-12,-20h24z" fill="#2f6fe0"/><path d="M348,590H472" fill="none" stroke="#2f6fe0" stroke-width="7"/><path d="M472,590l-20,-12v24z" fill="#2f6fe0"/><path d="M133,690V756H1078V692" fill="none" stroke="#2f6fe0" stroke-width="7"/><path d="M1078,692l-12,20h24z" fill="#2f6fe0"/><path d="M863,590H988" fill="none" stroke="#7c4ddc" stroke-width="7"/><path d="M988,590l-20,-12v24z" fill="#7c4ddc"/><path d="M1124,491C1124,340 1190,274 1308,274" fill="none" stroke="#0b7a65" stroke-width="7"/><path d="M1308,274l-20,-12v24z" fill="#0b7a65"/><path d="M1444,366C1444,510 1380,590 1260,590" fill="none" stroke="#0b7a65" stroke-width="7"/><path d="M1260,590l20,-12v24z" fill="#0b7a65"/><path d="M1578,274H1728" fill="none" stroke="#0b7a65" stroke-width="7"/><path d="M1728,274l-20,-12v24z" fill="#0b7a65"/><path d="M1953,366V424H1797V490" fill="none" stroke="#6b7280" stroke-width="7"/><path d="M1797,490l-12,-20h24z" fill="#6b7280"/><path d="M1953,366V490" fill="none" stroke="#d9480f" stroke-width="7"/><path d="M1953,490l-12,-20h24z" fill="#d9480f"/><path d="M1953,366V424H2109V490" fill="none" stroke="#1f7a45" stroke-width="7"/><path d="M2109,490l-12,-20h24z" fill="#1f7a45"/><path d="M1953,690V756H1170V692" fill="none" stroke="#d9480f" stroke-width="7" stroke-dasharray="18 12"/><path d="M1170,692l-12,20h24z" fill="#d9480f"/><path d="M2177,590H2324" fill="none" stroke="#1f7a45" stroke-width="7"/><path d="M2324,590l-20,-12v24z" fill="#1f7a45"/><path d="M2418,491V368" fill="none" stroke="#1f7a45" stroke-width="7"/><path d="M2418,368l-12,20h24z" fill="#1f7a45"/><rect x="67" y="184" width="131" height="181" rx="18" fill="#fff" stroke="#2f6fe0" stroke-width="5"/><text x="132.5" y="285.5" font-size="30" font-weight="600" fill="#2f6fe0" text-anchor="middle">Clinician</text><rect x="217" y="184" width="131" height="181" rx="18" fill="#fff" stroke="#2f6fe0" stroke-width="5"/><text x="282.5" y="285.5" font-size="30" font-weight="600" fill="#2f6fe0" text-anchor="middle">Patient</text><rect x="67" y="491" width="131" height="199" rx="18" fill="#fff" stroke="#2f6fe0" stroke-width="5"/><text x="132.5" y="583.5" font-size="25" font-weight="600" fill="#2f6fe0" text-anchor="middle">Anamnesis</text><text x="132.5" y="619.5" font-size="25" font-weight="600" fill="#2f6fe0" text-anchor="middle">&amp; goals</text><rect x="217" y="491" width="131" height="199" rx="18" fill="#fff" stroke="#2f6fe0" stroke-width="5"/><text x="282.5" y="583.5" font-size="25" font-weight="600" fill="#2f6fe0" text-anchor="middle">Speech</text><text x="282.5" y="619.5" font-size="25" font-weight="600" fill="#2f6fe0" text-anchor="middle">recording</text><rect x="499" y="184" width="339" height="156" rx="18" fill="#fff" stroke="#7c4ddc" stroke-width="5"/><text x="668.5" y="273" font-size="30" font-weight="600" fill="#7c4ddc" text-anchor="middle">Stuttering detection</text><rect x="499" y="358" width="339" height="156" rx="18" fill="#fff" stroke="#7c4ddc" stroke-width="5"/><text x="668.5" y="447" font-size="30" font-weight="600" fill="#7c4ddc" text-anchor="middle">Speech-to-text (ASR)</text><rect x="499" y="533" width="339" height="156" rx="18" fill="#fff" stroke="#7c4ddc" stroke-width="5"/><text x="668.5" y="622" font-size="30" font-weight="600" fill="#7c4ddc" text-anchor="middle">Phonetic analyser</text><rect x="989" y="491" width="269" height="199" rx="18" fill="#fff" stroke="#0b7a65" stroke-width="5"/><text x="1123.5" y="583.5" font-size="30" font-weight="600" fill="#0b7a65" text-anchor="middle">Speech therapy</text><text x="1123.5" y="619.5" font-size="30" font-weight="600" fill="#0b7a65" text-anchor="middle">agent</text><rect x="1309" y="184" width="269" height="181" rx="18" fill="#fff" stroke="#d9480f" stroke-width="5"/><text x="1443.5" y="285.5" font-size="30" font-weight="600" fill="#d9480f" text-anchor="middle">Critic agent</text><circle cx="1284" cy="432" r="64" fill="#0b7a65"/><text x="1284" y="443" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">× N</text><rect x="1729" y="184" width="447" height="181" rx="18" fill="#fff" stroke="#9a5b00" stroke-width="5"/><text x="1952.5" y="267.5" font-size="30" font-weight="600" fill="#9a5b00" text-anchor="middle">Quality check by</text><text x="1952.5" y="303.5" font-size="30" font-weight="600" fill="#9a5b00" text-anchor="middle">the clinician</text><rect x="1729" y="491" width="136" height="199" rx="18" fill="#fff" stroke="#6b7280" stroke-width="5"/><text x="1797" y="601.5" font-size="30" font-weight="600" fill="#6b7280" text-anchor="middle">Reject</text><rect x="1885" y="491" width="136" height="199" rx="18" fill="#fff" stroke="#d9480f" stroke-width="5"/><text x="1953" y="601.5" font-size="30" font-weight="600" fill="#d9480f" text-anchor="middle">Revise</text><rect x="2040" y="491" width="136" height="199" rx="18" fill="#fff" stroke="#1f7a45" stroke-width="5"/><text x="2108" y="601.5" font-size="30" font-weight="600" fill="#1f7a45" text-anchor="middle">Approve</text><rect x="2327" y="184" width="182" height="181" rx="18" fill="#fff" stroke="#1f7a45" stroke-width="5"/><text x="2418" y="285.5" font-size="30" font-weight="600" fill="#1f7a45" text-anchor="middle">Patient</text><rect x="2327" y="491" width="182" height="199" rx="18" fill="#fff" stroke="#1f7a45" stroke-width="5"/><text x="2418" y="583.5" font-size="30" font-weight="600" fill="#1f7a45" text-anchor="middle">Approved</text><text x="2418" y="619.5" font-size="30" font-weight="600" fill="#1f7a45" text-anchor="middle">plan</text><circle class="dot" r="16" fill="#2f6fe0" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M133,365V490" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.125;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0;0.125"/></circle><circle class="dot" r="16" fill="#2f6fe0" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M282,365V490" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.125;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0;0.125"/></circle><circle class="dot" r="16" fill="#2f6fe0" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M348,590H472" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.125;0.25;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.125;0.25"/></circle><circle class="dot" r="16" fill="#2f6fe0" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M133,690V756H1078V692" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.125;0.25;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.125;0.25"/></circle><circle class="dot" r="16" fill="#7c4ddc" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M863,590H988" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.25;0.375;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.25;0.375"/></circle><circle class="dot" r="16" fill="#0b7a65" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1124,491C1124,340 1190,274 1308,274" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.375;0.5;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.375;0.5"/></circle><circle class="dot" r="16" fill="#0b7a65" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1444,366C1444,510 1380,590 1260,590" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5;0.625;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5;0.625"/></circle><circle class="dot" r="16" fill="#0b7a65" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1578,274H1728" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.625;0.75;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.625;0.75"/></circle><circle class="dot" r="16" fill="#6b7280" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1953,366V424H1797V490" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.75;0.875;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.75;0.875"/></circle><circle class="dot" r="16" fill="#d9480f" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1953,366V490" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.75;0.875;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.75;0.875"/></circle><circle class="dot" r="16" fill="#1f7a45" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1953,366V424H2109V490" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.75;0.875;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.75;0.875"/></circle><circle class="dot" r="16" fill="#d9480f" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M1953,690V756H1170V692" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.875;1;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.875;0.999"/></circle><circle class="dot" r="16" fill="#1f7a45" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M2177,590H2324" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.875;1;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.875;0.999"/></circle><circle class="dot" r="16" fill="#1f7a45" opacity="0"><animateMotion dur="12s" repeatCount="indefinite" path="M2418,491V368" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.875;1;1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.875;0.999"/></circle></svg>
         <div style="
     display: inline-block; 
     border-radius: 50%; 
@@ -1367,7 +1373,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
             const len = Math.hypot(bx - ax, by - ay);
             const cx = (ax + bx) / 2 - (by - ay) / len * bend, cy = (ay + by) / 2 + (bx - ax) / len * bend;
             const at = v => [(1 - v) ** 2 * ax + 2 * (1 - v) * v * cx + v * v * bx, (1 - v) ** 2 * ay + 2 * (1 - v) * v * cy + v * v * by];
-            g.strokeStyle = `rgba(${colour},0.7)`; g.lineWidth = 2;
+            g.strokeStyle = `rgba(${colour},0.7)`; g.lineWidth = 3;
             g.setLineDash(from === 'human' && to === 'therapy' ? [4, 4] : []);   // revision request
             g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy, bx, by); g.stroke();
             g.setLineDash([]);
@@ -1410,58 +1416,15 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         g.fillText('Accepted in Nature Portfolio (In Press)', 0, 156);
     }
 
-    // Parkinson's disease: nodes are speech segments; pathological cues spread hop by hop from affected ones
-    const PD = {
-        nodes: [[-95, -20], [-70, 55], [-45, -70], [-20, 5], [5, 70], [20, -45], [55, 20], [70, -75], [100, -15], [85, 65]],
-        edges: [[0, 2], [0, 3], [1, 3], [0, 1], [2, 5], [3, 5], [3, 4], [4, 6], [5, 6], [5, 7], [6, 8], [7, 8], [6, 9], [8, 9]],
-        hop: [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
-    };
-
-    function parkinson(t) {
-        const clock = (t * 0.85) % 6;
-        const reached = i => PD.hop[i] === 0 ? 1 : Math.max(0, Math.min(1, (clock - PD.hop[i]) * 2.5)) * Math.min(1, (6 - clock) * 1.5);
-        const at = PD.nodes.map(([x, y], i) => [x + Math.sin(t * 1.4 + i) * 3, y + Math.cos(t * 1.1 + i * 2) * 3]);
-
-        PD.edges.forEach(([a, b]) => {
-            const [ax, ay] = at[a], [bx, by] = at[b];
-            g.strokeStyle = INK + '0.55)'; g.lineWidth = 1.9;
-            g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
-            const u = clock - PD.hop[a];
-            if (PD.hop[b] === PD.hop[a] + 1 && u > 0 && u < 1)
-                for (let i = 0; i < 4; i++) {
-                    const v = Math.max(0, u - i * 0.06);
-                    dot(ax + (bx - ax) * v, ay + (by - ay) * v, 4 - i * 0.7, RED + (0.9 - i * 0.2) + ')');
-                }
-        });
-
-        at.forEach(([x, y], i) => {
-            const k = reached(i), colour = `rgba(${44 + 176 * k | 0},${70 - 50 * k | 0},${130 - 70 * k | 0},`;
-            if (k) dot(x, y, 15 + 5 * k + Math.sin(t * 5 + i) * 1.5, colour + 0.13 * k + ')');
-            dot(x, y, 13, 'rgba(255,255,255,0.85)');
-            g.strokeStyle = colour + '0.85)'; g.lineWidth = 1.4;
-            g.beginPath(); g.arc(x, y, 13, 0, 6.2832); g.stroke();
-            g.beginPath();             // the node's speech signal turns irregular as the cue arrives
-            for (let j = -8; j <= 8; j++) {
-                const wave = Math.sin(j * 0.9 + t * 6 + i) * 4 + k * Math.sin(j * 2.7 - t * 11 + i * 3) * 3;
-                const Y = y + wave * (1 - Math.abs(j) / 11);
-                j > -8 ? g.lineTo(x + j, Y) : g.moveTo(x + j, Y);
-            }
-            g.stroke();
-        });
-
-        label('GNNs for Parkinson\u2019s disease', 0, 116, 13, 0.85, true);
-        // label('pathological speech cues passing across a graph', 0, 134, 11, 0.65);
-    }
-
     // The two research figures sit either side of the introduction; narrow screens have no room for them
     function research(t) {
         if (W < 1200) return;
         const k = Math.min(1.15, (W - 760) / 620, H / 800);
-        [[therapist, 0.135], [parkinson, 0.855]].forEach(([draw, x]) => {
+        [[0.865, 4]].forEach(([x, offset]) => {
             g.save();
             g.translate(W * x + px * 16, H * 0.46 + py * 16);
             g.scale(k, k);
-            draw(t);
+            therapist(t + offset);
             g.restore();
         });
     }
@@ -1470,7 +1433,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         const t = ms * 0.00045;
         px += (mx - px) * 0.05; py += (my - py) * 0.05;
         g.clearRect(0, 0, W, H);
-        g.globalAlpha = 0.22;        // the whole background stays very light
+        g.globalAlpha = 0.14;        // the whole background stays very light
         glow(t);
         ceiling(t);
         waves(t);
@@ -1478,7 +1441,7 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         loops(t);
         network(dt);
         graphs(t);
-        g.globalAlpha = 1;           // only the two figures beside the photo stand out a little
+        g.globalAlpha = 0.7;         // only the two figures beside the photo stand out a little
         research(t);
     }
 

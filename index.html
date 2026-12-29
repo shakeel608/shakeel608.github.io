@@ -414,8 +414,32 @@
             }
         }
     </style>
+<style>
+/* Layered background and refined surfaces */
+html { background: linear-gradient(180deg,#eceefe 0%,#e9f7f9 55%,#f6eef9 100%) fixed #eef2fd; scroll-behavior: smooth; }
+body { background: transparent; }
+#bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+header { background-color: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(28,61,90,.08); box-shadow: 0 4px 24px rgba(28,45,90,.06); }
+.container { max-width: 1440px; }
+.hero { background: rgba(255,255,255,.34); border-bottom: 1px solid rgba(255,255,255,.8); box-shadow: 0 20px 50px rgba(43,47,119,.07); }
+.hero h1 { letter-spacing: -.02em; }
+.hero > div:first-child { background: linear-gradient(135deg,var(--primary-crimson),var(--dark-blue)) !important; box-shadow: 0 16px 40px rgba(28,61,90,.22); }
+section:not(.hero) { padding: .7rem 0; scroll-margin-top: 5rem; }
+section:not(.hero) > .container { background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.9); border-radius: 20px; padding: 2.75rem clamp(1.25rem,4vw,3rem); box-shadow: 0 18px 50px rgba(43,47,119,.08); width: calc(100% - 2rem); }
+.section-title { font-size: 2rem; letter-spacing: -.01em; margin-bottom: 2rem; }
+.section-title.gradient-text { display: table; margin-left: auto; margin-right: auto; }
+.card, .paper-item, .stat-item, .timeline-content { border: 1px solid rgba(28,61,90,.09); border-radius: 14px; box-shadow: 0 6px 20px rgba(28,45,90,.05); }
+.card:hover, .paper-item:hover { border-color: rgba(220,20,60,.28); box-shadow: 0 14px 34px rgba(28,45,90,.11); }
+#about .container > div[style*="max-width: 800px"] { max-width: 100% !important; }
+#about .container ul { padding-left: 1.25rem; }
+.btn { letter-spacing: .02em; box-shadow: 0 6px 18px rgba(28,61,90,.18); }
+footer { background-color: rgba(255,255,255,.85); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { #bg { display: none; } }
+</style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
     <header>
         <div class="container header-content">
             <div class="logo">
@@ -1094,5 +1118,363 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
             observer.observe(el);
         });
     </script>
+<script>
+// Background with depth: soft light, wave surfaces, waveforms, loops, message-passing graphs and particles
+(() => {
+    const c = document.getElementById('bg'), g = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const FAR = 4, LINK = 0.34;
+    let W = 0, H = 0, dots = [], last = 0, prev = 0, mx = 0, my = 0, px = 0, py = 0;
+
+    const newDot = () => ({ x: Math.random() * 3.2 - 1.6, y: Math.random() * 2.2 - 1.1, z: 0.6 + Math.random() * (FAR - 0.6), r: 1.4 + Math.random() * 1.8 });
+
+    function size() {
+        const d = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = innerWidth; H = innerHeight;
+        c.width = W * d; c.height = H * d;
+        g.setTransform(d, 0, 0, d, 0, 0);
+        const n = Math.round(Math.max(40, Math.min(130, W * H / 12000)));
+        while (dots.length < n) dots.push(newDot());
+        dots.length = n;
+    }
+
+    // Large, slow patches of colour: the farthest layer
+    function glow(t) {
+        [[0.16, 0.22, 228, 0], [0.84, 0.3, 345, 2.1], [0.52, 0.82, 182, 4.2]].forEach(([x, y, hue, o]) => {
+            const cx = W * (x + Math.sin(t * 0.35 + o) * 0.08) + px * 14;
+            const cy = H * (y + Math.cos(t * 0.28 + o) * 0.08) + py * 14;
+            const r = Math.max(W, H) * 0.38;
+            const f = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+            f.addColorStop(0, `hsla(${hue},75%,62%,0.17)`);
+            f.addColorStop(1, `hsla(${hue},75%,62%,0)`);
+            g.fillStyle = f;
+            g.fillRect(0, 0, W, H);
+        });
+    }
+
+    // Particles approaching the viewer; nearer ones are larger, stronger and shift more
+    function network(dt) {
+        const turn = scrollY * 0.00025;
+        const seen = dots.map(p => {
+            p.z -= dt * 0.00007;
+            if (p.z < 0.6) Object.assign(p, newDot(), { z: FAR });
+            const k = 1 / p.z, near = 1 - (p.z - 0.6) / (FAR - 0.6);
+            const fade = Math.min(1, (FAR - p.z) * 1.6, (p.z - 0.6) * 4);
+            const y = ((p.y - turn + 1.1) % 2.2 + 2.2) % 2.2 - 1.1;
+            return { p, y, near, fade: Math.max(0, fade),
+                sx: W / 2 + (p.x + px * 0.16) * W * 0.62 * k,
+                sy: H / 2 + (y + py * 0.16) * H * 0.62 * k,
+                r: p.r * k * 1.5 };
+        });
+        g.lineWidth = 1;
+        for (let i = 0; i < seen.length; i++) {
+            const a = seen[i];
+            for (let j = i + 1; j < seen.length; j++) {
+                const b = seen[j];
+                const d = Math.hypot(a.p.x - b.p.x, a.y - b.y, (a.p.z - b.p.z) * 0.5);
+                if (d > LINK) continue;
+                const alpha = (1 - d / LINK) * Math.min(a.fade, b.fade) * (0.1 + 0.3 * Math.min(a.near, b.near));
+                g.strokeStyle = `rgba(44,70,130,${alpha})`;
+                g.beginPath(); g.moveTo(a.sx, a.sy); g.lineTo(b.sx, b.sy); g.stroke();
+            }
+        }
+        seen.forEach(a => {
+            const hue = a.p.r > 2.8 ? 345 : 222;
+            g.fillStyle = `hsla(${hue},65%,46%,${a.fade * (0.18 + 0.45 * a.near)})`;
+            g.beginPath(); g.arc(a.sx, a.sy, a.r, 0, 6.2832); g.fill();
+        });
+    }
+
+    // Wave surface receding to the horizon
+    function waves(t) {
+        const R = 30, C = Math.max(40, Math.min(110, W / 13 | 0));
+        for (let j = R; j >= 0; j--) {
+            const u = j / R, z = 1 + u * 3.2, pts = [];
+            for (let i = 0; i <= C; i++) {
+                const x = (i / C - 0.5) * 2;
+                const h = Math.sin(x * 5 + t * 2 + u * 7) * 0.11 + Math.sin(x * 11 - t * 1.4 + u * 13) * 0.04 + Math.sin(u * 9 - t + x * 2) * 0.09;
+                pts.push([W / 2 + x * W * 1.6 / z + px * 40 / z, H * 0.34 + (0.68 - h) * H * 0.88 / z + py * 24 / z]);
+            }
+            const hue = 245 - 70 * u;
+            g.strokeStyle = `hsla(${hue},62%,50%,${0.24 - 0.17 * u})`;
+            g.lineWidth = 1.3 / Math.sqrt(z);
+            g.beginPath();
+            pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+            g.stroke();
+            g.fillStyle = `hsla(${hue},65%,46%,${0.36 - 0.24 * u})`;
+            for (let i = 0; i <= C; i += 3) {
+                g.beginPath(); g.arc(pts[i][0], pts[i][1], 2.6 / z, 0, 6.2832); g.fill();
+            }
+        }
+    }
+
+    // A second, fainter wave sheet overhead, so the scene has a floor and a ceiling
+    function ceiling(t) {
+        const R = 16, C = Math.max(30, Math.min(80, W / 18 | 0));
+        for (let j = R; j >= 0; j--) {
+            const u = j / R, z = 1 + u * 3;
+            g.strokeStyle = `hsla(${285 - 60 * u},55%,55%,${0.15 - 0.11 * u})`;
+            g.lineWidth = 1 / Math.sqrt(z);
+            g.beginPath();
+            for (let i = 0; i <= C; i++) {
+                const x = (i / C - 0.5) * 2;
+                const h = Math.sin(x * 4 - t * 1.6 + u * 8) * 0.09 + Math.sin(x * 9 + t + u * 11) * 0.04;
+                const X = W / 2 + x * W * 1.6 / z + px * 30 / z, Y = H * 0.36 - (0.56 - h) * H * 0.8 / z + py * 18 / z;
+                i ? g.lineTo(X, Y) : g.moveTo(X, Y);
+            }
+            g.stroke();
+        }
+    }
+
+    // Speech-like waveforms flowing across the middle distance
+    function voice(t) {
+        [[0.3, 345, 1, 0], [0.56, 222, 0.7, 2.4], [0.8, 182, 0.85, 4.4]].forEach(([y, hue, amp, o]) => {
+            for (let k = 0; k < 3; k++) {
+                g.strokeStyle = `hsla(${hue},65%,50%,${0.2 - k * 0.055})`;
+                g.lineWidth = 1.2;
+                g.beginPath();
+                for (let x = 0; x <= W; x += 7) {
+                    const u = x / W;
+                    const envelope = Math.pow(Math.sin(u * 9 - t * 1.3 + o), 2) * Math.sin(u * Math.PI);
+                    const Y = H * y + Math.sin(u * 70 - t * 7 + o + k * 0.9) * envelope * amp * (34 - k * 7) + Math.sin(u * 5 + t + o) * 18 + py * 12;
+                    x ? g.lineTo(x, Y) : g.moveTo(x, Y);
+                }
+                g.stroke();
+            }
+        });
+    }
+
+    // Tilted orbits, each with a signal running round it
+    function loops(t) {
+        [[0.05, 0.1, 110, 0.36, -0.5, 1], [0.93, 0.92, 160, 0.3, 0.6, -0.8], [0.7, 0.12, 80, 0.45, 0.2, 1.3], [0.24, 0.84, 100, 0.4, 0.35, -1.1]].forEach(([x, y, r, flat, tilt, speed], n) => {
+            const R = r * Math.max(0.6, Math.min(1.2, W / 1300));
+            g.save();
+            g.translate(W * x + px * (20 + n * 8), H * y + py * (20 + n * 8));
+            g.rotate(tilt + Math.sin(t * 0.3 + n) * 0.2);
+            for (let k = 0; k < 3; k++) {
+                const q = R * (1 - k * 0.24);
+                g.strokeStyle = `rgba(44,70,130,${0.2 - k * 0.04})`;
+                g.lineWidth = 1;
+                g.beginPath(); g.ellipse(0, 0, q, q * flat, 0, 0, 6.2832); g.stroke();
+                const head = t * speed * (1.6 + k * 0.5) + k * 2;
+                for (let i = 0; i < 9; i++) {
+                    const a = head - i * 0.09 * Math.sign(speed);
+                    g.fillStyle = `hsla(${k === 1 ? 222 : 345},70%,48%,${0.75 - i * 0.08})`;
+                    g.beginPath(); g.arc(Math.cos(a) * q, Math.sin(a) * q * flat, 3 - i * 0.26, 0, 6.2832); g.fill();
+                }
+            }
+            g.restore();
+        });
+    }
+
+    // Graphs turning in 3D; messages travel along the edges and light up the node they reach.
+    // Columns: position (x, y), radius, depth, number of outer nodes
+    const GRAPHS = [[0.07, 0.9, 150, 1, 7], [0.93, 0.08, 120, 1.1, 6], [0.82, 0.83, 120, 1.4, 7], [0.19, 0.13, 100, 1.8, 6], [0.5, 0.45, 210, 2.4, 9]]
+        .map(([x, y, r, z, n], k) => {
+            const nodes = [[0, 0, 0]], edges = [];
+            for (let i = 0; i < n; i++) {
+                const a = i / n * 6.2832 + k, q = 0.7 + 0.3 * Math.sin(i * 2.7 + k);
+                nodes.push([Math.cos(a) * q, Math.sin(a) * q * 0.8, Math.sin(i * 1.9 + k) * 0.7]);
+                edges.push([i + 1, 0]);
+                if (i % 3 !== 2) edges.push([i + 1, (i + 1) % n + 1]);
+            }
+            return { x, y, r, z, nodes, edges };
+        });
+
+    function graphs(t) {
+        const scale = Math.max(0.6, Math.min(1.2, W / 1300));
+        GRAPHS.forEach((G, k) => {
+            const turn = t * (k % 2 ? 0.45 : -0.35) + k, strength = 1 / Math.sqrt(G.z);
+            const pts = G.nodes.map(([x, y, z]) => {
+                const X = x * Math.cos(turn) - z * Math.sin(turn), Z = x * Math.sin(turn) + z * Math.cos(turn);
+                const f = 1 / (1 + Z * 0.28);
+                return { x: W * G.x + X * G.r * scale * f + px * 60 / G.z, y: H * G.y + y * G.r * scale * f + py * 60 / G.z, f, glow: 0 };
+            });
+            g.lineWidth = 1.2 * strength;
+            g.strokeStyle = `rgba(44,70,130,${0.3 * strength})`;
+            G.edges.forEach(([a, b]) => { g.beginPath(); g.moveTo(pts[a].x, pts[a].y); g.lineTo(pts[b].x, pts[b].y); g.stroke(); });
+            G.edges.forEach(([a, b], i) => {
+                const u = (t * 0.9 + i * 0.37 + k * 0.2) % 1.6;
+                if (u > 1) { pts[b].glow = Math.max(pts[b].glow, 1 - (u - 1) / 0.6); return; }
+                const A = pts[a], B = pts[b];
+                for (let j = 0; j < 4; j++) {
+                    const v = Math.max(0, u - j * 0.045);
+                    g.fillStyle = `rgba(220,20,60,${(0.8 - j * 0.2) * strength})`;
+                    g.beginPath(); g.arc(A.x + (B.x - A.x) * v, A.y + (B.y - A.y) * v, (3 - j * 0.5) * strength, 0, 6.2832); g.fill();
+                }
+            });
+            pts.forEach((q, i) => {
+                const r = (i ? 4.5 : 7) * q.f * strength;
+                if (q.glow) {
+                    g.fillStyle = `rgba(220,20,60,${0.2 * q.glow * strength})`;
+                    g.beginPath(); g.arc(q.x, q.y, r * (1 + 2.2 * q.glow), 0, 6.2832); g.fill();
+                }
+                g.fillStyle = `hsla(${i ? 222 : 345},60%,45%,${0.7 * strength})`;
+                g.beginPath(); g.arc(q.x, q.y, r, 0, 6.2832); g.fill();
+                if (i % 3 === 0) {          // self-loop
+                    g.strokeStyle = `rgba(44,70,130,${0.4 * strength})`;
+                    g.beginPath(); g.arc(q.x + r * 1.5, q.y - r * 1.5, r * 1.6, 2.6, 8.2); g.stroke();
+                }
+            });
+        });
+    }
+
+    const INK = 'rgba(28,61,90,', RED = 'rgba(220,20,60,';
+
+    function label(text, x, y, size, alpha, bold) {
+        g.fillStyle = INK + alpha + ')';
+        g.font = `${bold ? 600 : 400} ${size}px 'Segoe UI', sans-serif`;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(text, x, y);
+    }
+
+    function dot(x, y, r, colour) {
+        g.fillStyle = colour;
+        g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    }
+
+    // Virtual Speech Therapist: information flows from the session to the patient through the clinician
+    const VST = {
+        nodes: {   // x, y, colour, label, label position
+            session: [0, -122, '47,111,224', 'Clinical session', 62, -122],
+            stutter: [-78, -70, '124,77,220', 'Stuttering', -92, -50],
+            asr:     [0, -70, '124,77,220', 'ASR', 22, -54],
+            phone:   [78, -70, '124,77,220', 'Phonetics', 92, -50],
+            therapy: [-60, -2, '11,122,101', 'Therapy agent', -92, 20],
+            critic:  [60, -2, '217,72,15', 'Critic agent', 90, 20],
+            human:   [0, 56, '154,91,0', 'Clinician', 45, 58],
+            patient: [0, 108, '31,122,69', 'Patient', 40, 108]
+        },
+        // from, to, bend, times at which a message is sent
+        edges: [
+            ['session', 'stutter', 0, [0]], ['session', 'asr', 0, [0]], ['session', 'phone', 0, [0]],
+            ['stutter', 'therapy', 0, [1]], ['asr', 'therapy', 0, [1]], ['phone', 'therapy', 0, [1]],
+            ['therapy', 'critic', -24, [2, 4, 7]], ['critic', 'therapy', -24, [3]],
+            ['critic', 'human', 0, [5, 8]], ['human', 'therapy', 0, [6]], ['human', 'patient', 0, [9]]
+        ]
+    };
+
+    function therapist(t) {
+        const clock = (t * 1.5) % 11, lit = {};
+        VST.edges.forEach(([from, to, bend, times]) => {
+            const [ax, ay, colour] = VST.nodes[from], [bx, by] = VST.nodes[to];
+            const len = Math.hypot(bx - ax, by - ay);
+            const cx = (ax + bx) / 2 - (by - ay) / len * bend, cy = (ay + by) / 2 + (bx - ax) / len * bend;
+            const at = v => [(1 - v) ** 2 * ax + 2 * (1 - v) * v * cx + v * v * bx, (1 - v) ** 2 * ay + 2 * (1 - v) * v * cy + v * v * by];
+            g.strokeStyle = `rgba(${colour},0.4)`; g.lineWidth = 1.4;
+            g.setLineDash(from === 'human' && to === 'therapy' ? [4, 4] : []);   // revision request
+            g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy, bx, by); g.stroke();
+            g.setLineDash([]);
+            times.forEach(start => {
+                const u = clock - start;
+                if (u > 0 && u < 1)
+                    for (let i = 0; i < 5; i++) {
+                        const [x, y] = at(Math.max(0, u - i * 0.055));
+                        dot(x, y, 4 - i * 0.6, `rgba(${colour},${0.95 - i * 0.17})`);
+                    }
+                if (u >= 1 && u < 2) lit[to] = Math.max(lit[to] || 0, 2 - u);
+            });
+        });
+
+        Object.entries(VST.nodes).forEach(([name, [x, y, colour, text, tx, ty]]) => {
+            const k = name === 'session' ? Math.max(0, 1 - clock) : lit[name] || 0;
+            if (k) dot(x, y, 12 + 10 * k, `rgba(${colour},${0.2 * k})`);
+            dot(x, y, 11, 'rgba(255,255,255,0.92)');
+            dot(x, y, 6 + 3 * k, `rgba(${colour},0.9)`);
+            g.strokeStyle = `rgba(${colour},0.85)`; g.lineWidth = 1.5;
+            g.beginPath(); g.arc(x, y, 11, 0, 6.2832); g.stroke();
+            label(text, tx, ty, 11, 0.75);
+        });
+        label('refine \u00d7 N', 0, -2, 10, 0.65);
+
+        label('Virtual Speech Therapist', 0, 138, 13, 0.85, true);
+        label('information flow, with the clinician in the loop', 0, 156, 11, 0.65);
+    }
+
+    // Parkinson's disease: nodes are speech segments; pathological cues spread hop by hop from affected ones
+    const PD = {
+        nodes: [[-95, -20], [-70, 55], [-45, -70], [-20, 5], [5, 70], [20, -45], [55, 20], [70, -75], [100, -15], [85, 65]],
+        edges: [[0, 2], [0, 3], [1, 3], [0, 1], [2, 5], [3, 5], [3, 4], [4, 6], [5, 6], [5, 7], [6, 8], [7, 8], [6, 9], [8, 9]],
+        hop: [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
+    };
+
+    function parkinson(t) {
+        const clock = (t * 0.85) % 6;
+        const reached = i => PD.hop[i] === 0 ? 1 : Math.max(0, Math.min(1, (clock - PD.hop[i]) * 2.5)) * Math.min(1, (6 - clock) * 1.5);
+        const at = PD.nodes.map(([x, y], i) => [x + Math.sin(t * 1.4 + i) * 3, y + Math.cos(t * 1.1 + i * 2) * 3]);
+
+        PD.edges.forEach(([a, b]) => {
+            const [ax, ay] = at[a], [bx, by] = at[b];
+            g.strokeStyle = INK + '0.28)'; g.lineWidth = 1.3;
+            g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+            const u = clock - PD.hop[a];
+            if (PD.hop[b] === PD.hop[a] + 1 && u > 0 && u < 1)
+                for (let i = 0; i < 4; i++) {
+                    const v = Math.max(0, u - i * 0.06);
+                    dot(ax + (bx - ax) * v, ay + (by - ay) * v, 4 - i * 0.7, RED + (0.9 - i * 0.2) + ')');
+                }
+        });
+
+        at.forEach(([x, y], i) => {
+            const k = reached(i), colour = `rgba(${44 + 176 * k | 0},${70 - 50 * k | 0},${130 - 70 * k | 0},`;
+            if (k) dot(x, y, 15 + 5 * k + Math.sin(t * 5 + i) * 1.5, colour + 0.13 * k + ')');
+            dot(x, y, 13, 'rgba(255,255,255,0.85)');
+            g.strokeStyle = colour + '0.85)'; g.lineWidth = 1.4;
+            g.beginPath(); g.arc(x, y, 13, 0, 6.2832); g.stroke();
+            g.beginPath();             // the node's speech signal turns irregular as the cue arrives
+            for (let j = -8; j <= 8; j++) {
+                const wave = Math.sin(j * 0.9 + t * 6 + i) * 4 + k * Math.sin(j * 2.7 - t * 11 + i * 3) * 3;
+                const Y = y + wave * (1 - Math.abs(j) / 11);
+                j > -8 ? g.lineTo(x + j, Y) : g.moveTo(x + j, Y);
+            }
+            g.stroke();
+        });
+
+        label('Parkinson\u2019s disease', 0, 116, 13, 0.85, true);
+        label('pathological speech cues passing across a graph', 0, 134, 11, 0.65);
+    }
+
+    // The two research figures sit either side of the introduction; narrow screens have no room for them
+    function research(t) {
+        if (W < 1200) return;
+        const k = Math.min(1.15, (W - 760) / 620, H / 800);
+        [[therapist, 0.135], [parkinson, 0.855]].forEach(([draw, x]) => {
+            g.save();
+            g.translate(W * x + px * 16, H * 0.46 + py * 16);
+            g.scale(k, k);
+            draw(t);
+            g.restore();
+        });
+    }
+
+    function paint(ms, dt) {
+        const t = ms * 0.00045;
+        px += (mx - px) * 0.05; py += (my - py) * 0.05;
+        g.clearRect(0, 0, W, H);
+        glow(t);
+        ceiling(t);
+        waves(t);
+        voice(t);
+        loops(t);
+        graphs(t);
+        network(dt);
+        research(t);
+    }
+
+    function loop(ms) {
+        requestAnimationFrame(loop);
+        if (still.matches || document.hidden || ms - last < 32) return;
+        const dt = Math.min(64, ms - (prev || ms));
+        prev = last = ms;
+        paint(ms, dt);
+    }
+
+    size();
+    paint(4000, 0);
+    addEventListener('resize', () => { size(); paint(last || 4000, 0); });
+    addEventListener('pointermove', e => { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; }, { passive: true });
+    requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

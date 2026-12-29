@@ -416,16 +416,16 @@
     </style>
 <style>
 /* Layered background and refined surfaces */
-html { background: linear-gradient(180deg,#eceefe 0%,#e9f7f9 55%,#f6eef9 100%) fixed #eef2fd; scroll-behavior: smooth; }
+html { background: linear-gradient(180deg,#f8f9fe 0%,#f7fcfd 55%,#fcf9fd 100%) fixed #fafbfe; scroll-behavior: smooth; }
 body { background: transparent; }
 #bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 header { background-color: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(28,61,90,.08); box-shadow: 0 4px 24px rgba(28,45,90,.06); }
-.container { max-width: 1440px; }
+.container { max-width: 1680px; }
 .hero { background: rgba(255,255,255,.34); border-bottom: 1px solid rgba(255,255,255,.8); box-shadow: 0 20px 50px rgba(43,47,119,.07); }
 .hero h1 { letter-spacing: -.02em; }
 .hero > div:first-child { background: linear-gradient(135deg,var(--primary-crimson),var(--dark-blue)) !important; box-shadow: 0 16px 40px rgba(28,61,90,.22); }
 section:not(.hero) { padding: .7rem 0; scroll-margin-top: 5rem; }
-section:not(.hero) > .container { background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.9); border-radius: 20px; padding: 2.75rem clamp(1.25rem,4vw,3rem); box-shadow: 0 18px 50px rgba(43,47,119,.08); width: calc(100% - 2rem); }
+section:not(.hero) > .container { background: rgba(255,255,255,.96); border: 1px solid rgba(255,255,255,.9); border-radius: 20px; padding: 2.75rem clamp(1.25rem,4vw,3rem); box-shadow: 0 18px 50px rgba(43,47,119,.08); width: calc(100% - 2rem); }
 .section-title { font-size: 2rem; letter-spacing: -.01em; margin-bottom: 2rem; }
 .section-title.gradient-text { display: table; margin-left: auto; margin-right: auto; }
 .card, .paper-item, .stat-item, .timeline-content { border: 1px solid rgba(28,61,90,.09); border-radius: 14px; box-shadow: 0 6px 20px rgba(28,45,90,.05); }
@@ -433,7 +433,7 @@ section:not(.hero) > .container { background: rgba(255,255,255,.78); border: 1px
 #about .container > div[style*="max-width: 800px"] { max-width: 100% !important; }
 #about .container ul { padding-left: 1.25rem; }
 .btn { letter-spacing: .02em; box-shadow: 0 6px 18px rgba(28,61,90,.18); }
-footer { background-color: rgba(255,255,255,.85); }
+footer { background-color: rgba(255,255,255,.96); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { #bg { display: none; } }
 </style>
@@ -1466,13 +1466,15 @@ The Kashmir Hub for Artificial Intelligence Research (KHAIR) — a newly launche
         const t = ms * 0.00045;
         px += (mx - px) * 0.05; py += (my - py) * 0.05;
         g.clearRect(0, 0, W, H);
+        g.globalAlpha = 0.22;        // the whole background stays very light
         glow(t);
         ceiling(t);
         waves(t);
         voice(t);
         loops(t);
-        graphs(t);
         network(dt);
+        graphs(t);
+        g.globalAlpha = 0.75;        // only the two figures beside the photo stand out a little
         research(t);
     }
 
